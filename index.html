@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Element Studio — ออกแบบ Element CSS แบบ Real-time</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ===== Top Bar ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CB</span>
+        <div class="brand-copy">
+          <h1>CSS Element Studio</h1>
+          <p>ออกแบบ ปรับแต่ง และส่งออกโค้ด CSS ได้ทุก Element แบบ Real-time</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-reset" class="btn-ghost" title="กลับค่าเริ่มต้น">↺ Reset</button>
+        <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ===== Sidebar: Control Panel ===== -->
+      <aside class="sidebar" aria-label="แผงควบคุม">
+
+        <!-- Presets -->
+        <section class="card">
+          <button type="button" class="card-header card-toggle" data-panel="preset-panel" aria-expanded="true">
+            <span class="card-title"><span class="card-icon">✦</span> Presets &amp; Randomizer</span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="card-body" id="preset-panel">
+            <input type="search" id="preset-search" class="search-input" placeholder="ค้นหา preset (เช่น neon, glass, card)...">
+            <div class="filter-chips" id="preset-filters"></div>
+            <div class="preset-grid" id="preset-grid"></div>
+            <div class="preset-meta" id="preset-meta"></div>
+            <button type="button" id="btn-randomize" class="btn-primary btn-block">🎲 Randomize สุ่มสไตล์</button>
+          </div>
+        </section>
+
+        <!-- Element & Typography -->
+        <section class="card">
+          <button type="button" class="card-header card-toggle" data-panel="element-panel" aria-expanded="true">
+            <span class="card-title"><span class="card-icon">⬡</span> Element &amp; Typography</span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="card-body" id="element-panel">
+            <div class="field-row">
+              <div class="field">
+                <label for="el-type">ประเภท Element</label>
+                <select id="el-type">
+                  <option value="button">Button</option>
+                  <option value="card">Card (div)</option>
+                  <option value="badge">Badge (span)</option>
+                  <option value="link">Link (a)</option>
+                  <option value="input">Input Field</option>
+                  <option value="alert">Alert (div)</option>
+                  <option value="pill">Pill (span)</option>
+                  <option value="avatar">Avatar (div)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="el-class">Class Name</label>
+                <input type="text" id="el-class" value="cbg-el" spellcheck="false">
+              </div>
+            </div>
+            <div class="field">
+              <label for="btn-text">ข้อความ / เนื้อหา</label>
+              <input type="text" id="btn-text" value="Click Me">
+            </div>
+            <div class="field">
+              <label for="btn-font-size">ขนาดฟอนต์ <span class="unit">px</span></label>
+              <div class="range-row">
+                <input type="range" id="btn-font-size" min="10" max="40" value="16">
+                <output class="range-value" id="val-font-size">16</output>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="btn-font-weight">ความหนาฟอนต์</label>
+                <select id="btn-font-weight">
+                  <option value="400">400 · Regular</option>
+                  <option value="500">500 · Medium</option>
+                  <option value="600" selected>600 · Semi Bold</option>
+                  <option value="700">700 · Bold</option>
+                  <option value="900">900 · Extra Bold</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="btn-letter-spacing">ระยะตัวอักษร <span class="unit">px</span></label>
+                <div class="range-row">
+                  <input type="range" id="btn-letter-spacing" min="0" max="6" step="0.1" value="0">
+                  <output class="range-value" id="val-letter-spacing">0</output>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Colors -->
+        <section class="card">
+          <button type="button" class="card-header card-toggle" data-panel="color-panel" aria-expanded="true">
+            <span class="card-title"><span class="card-icon">◈</span> Colors</span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="card-body" id="color-panel">
+            <div class="field-row">
+              <div class="field">
+                <label for="bg-type">ประเภทพื้นหลัง</label>
+                <select id="bg-type">
+                  <option value="solid">Solid</option>
+                  <option value="gradient">Gradient</option>
+                </select>
+              </div>
+              <div class="field" id="grad-dir-field">
+                <label for="grad-dir">ทิศทางไล่สี</label>
+                <select id="grad-dir">
+                  <option value="135deg">135° (มุมบนซ้าย)</option>
+                  <option value="90deg">90° (ซ้าย→ขวา)</option>
+                  <option value="180deg">180° (บน→ล่าง)</option>
+                  <option value="120deg">120°</option>
+                  <option value="45deg">45°</option>
+                  <option value="0deg">0°</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>สีพื้นหลัง</label>
+              <div class="color-field">
+                <input type="color" id="btn-bg" value="#3b82f6">
+                <input type="text" id="btn-bg-hex" class="hex-input" value="#3B82F6" spellcheck="false" maxlength="7">
+              </div>
+              <div class="swatches" id="bg-swatches"></div>
+            </div>
+
+            <div class="field-row gradient-controls" id="gradient-controls" style="display:none;">
+              <div class="field">
+                <label>สีเริ่มต้น</label>
+                <div class="color-field">
+                  <input type="color" id="grad-start" value="#3b82f6">
+                  <input type="text" id="grad-start-hex" class="hex-input" value="#3B82F6" spellcheck="false" maxlength="7">
+                </div>
+              </div>
+              <div class="field">
+                <label>สีสิ้นสุด</label>
+                <div class="color-field">
+                  <input type="color" id="grad-end" value="#8b5cf6">
+                  <input type="text" id="grad-end-hex" class="hex-input" value="#8B5CF6" spellcheck="false" maxlength="7">
+                </div>
+              </div>
+            </div>
+            <div class="gradient-presets" id="gradient-presets"></div>
+
+            <div class="field-row">
+              <div class="field">
+                <label>สีข้อความ</label>
+                <div class="color-field">
+                  <input type="color" id="btn-text-color" value="#ffffff">
+                  <input type="text" id="btn-text-color-hex" class="hex-input" value="#FFFFFF" spellcheck="false" maxlength="7">
+                </div>
+              </div>
+              <div class="field">
+                <label>สีเส้นขอบ</label>
+                <div class="color-field">
+                  <input type="color" id="btn-border-color" value="#2563eb">
+                  <input type="text" id="btn-border-color-hex" class="hex-input" value="#2563EB" spellcheck="false" maxlength="7">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layout & Effects -->
+        <section class="card">
+          <button type="button" class="card-header card-toggle" data-panel="layout-panel" aria-expanded="true">
+            <span class="card-title"><span class="card-icon">▣</span> Layout &amp; Effects</span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="card-body" id="layout-panel">
+            <div class="field-row">
+              <div class="field">
+                <label for="btn-border-width">ความหนาขอบ <span class="unit">px</span></label>
+                <div class="range-row">
+                  <input type="range" id="btn-border-width" min="0" max="6" step="0.5" value="2">
+                  <output class="range-value" id="val-border-width">2</output>
+                </div>
+              </div>
+              <div class="field">
+                <label for="btn-border-radius">ความโค้งมน <span class="unit">px</span></label>
+                <input type="number" id="btn-border-radius" min="0" max="9999" value="8">
+              </div>
+            </div>
+            <div class="field">
+              <label for="btn-padding">Padding (ระยะภายใน)</label>
+              <input type="text" id="btn-padding" value="12px 24px" spellcheck="false" placeholder="เช่น 12px 24px">
+            </div>
+            <div class="field">
+              <label for="btn-shadow">Box Shadow</label>
+              <input type="text" id="btn-shadow" value="0 4px 6px -1px rgba(0,0,0,0.1)" spellcheck="false">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="btn-hover">Hover Effect</label>
+                <select id="btn-hover">
+                  <option value="none">None</option>
+                  <option value="scale(1.02)">Scale 1.02</option>
+                  <option value="scale(1.03)">Scale 1.03</option>
+                  <option value="scale(1.04)">Scale 1.04</option>
+                  <option value="scale(1.05)" selected>Scale 1.05</option>
+                  <option value="scale(1.08)">Scale 1.08</option>
+                  <option value="translateY(-2px)">Lift up 2px</option>
+                  <option value="translateY(-4px)">Lift up 4px</option>
+                  <option value="rotate(-2deg)">Rotate -2°</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="btn-active">Active Effect</label>
+                <select id="btn-active">
+                  <option value="scale(1)" selected>Default</option>
+                  <option value="scale(0.98)">Press (0.98)</option>
+                  <option value="translateY(4px)">Push down 4px</option>
+                  <option value="none">None</option>
+                </select>
+              </div>
+            </div>
+            <input type="hidden" id="btn-active-shadow" value="none">
+          </div>
+        </section>
+
+        <!-- Custom CSS -->
+        <section class="card">
+          <button type="button" class="card-header card-toggle" data-panel="custom-panel" aria-expanded="true">
+            <span class="card-title"><span class="card-icon">⌘</span> Custom CSS</span>
+            <span class="chevron">⌄</span>
+          </button>
+          <div class="card-body" id="custom-panel">
+            <div class="field">
+              <label for="custom-css-mode">รูปแบบการเขียน</label>
+              <select id="custom-css-mode">
+                <option value="declarations">Declarations (เพิ่มใน Element นี้)</option>
+                <option value="rules">Full CSS Rules (เขียนได้อิสระ)</option>
+              </select>
+            </div>
+            <textarea id="custom-css" rows="6" spellcheck="false" placeholder="background: linear-gradient(135deg, #f59e0b, #ef4444);&#10;transform: rotate(-1deg);"></textarea>
+            <p class="hint" id="custom-css-hint"></p>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- ===== Content: Preview & Code ===== -->
+      <section class="content">
+        <section class="card preview-card">
+          <div class="card-header flat">
+            <span class="card-title">Live Preview</span>
+            <select id="btn-context" class="context-select">
+              <option value="default">พื้นหลังปกติ</option>
+              <option value="card">บริบทการ์ดสินค้า</option>
+              <option value="navbar">บริบทแถบเมนู</option>
+              <option value="form">บริบทฟอร์ม</option>
+            </select>
+          </div>
+          <div class="preview-stage" id="preview-stage">
+            <div class="preview-mount" id="preview-mount"></div>
+          </div>
+        </section>
+
+        <section class="card code-card">
+          <div class="card-header flat code-header">
+            <span class="card-title">Code Exporter</span>
+            <div class="code-actions">
+              <div class="code-tabs">
+                <button type="button" class="code-tab active" data-mode="vanilla">Vanilla CSS</button>
+                <button type="button" class="code-tab" data-mode="variables">CSS Variables</button>
+              </div>
+              <button type="button" id="btn-copy" class="btn-primary btn-small">Copy</button>
+            </div>
+          </div>
+          <pre class="code-block"><code id="code-output">// กำลังสร้างโค้ด...</code></pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom CSS ที่ใช้กับตัวอย่างแบบ Real-time (ถูกควบคุมโดย script.js) -->
+  <style id="custom-css-preview"></style>
+
+  <script src="presets.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
